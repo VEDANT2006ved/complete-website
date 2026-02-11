@@ -1,0 +1,119 @@
+<% layout("/Layouts/boilerplate") %>
+
+
+  <form method="POST" action="/listing" class="needs-validation" novalidate enctype="multipart/form-data">
+
+    <div class="row mt-3">
+      <div class="col-8 offset-2">
+        <h1>Create New Post </h1>
+        <div class="mb-3">
+          <label for="title" class="form-label">Title : </label>
+          <input name="listing[title]" placeholder="Enter the title " type="text" class="form-control" required>
+          <div class="valid-feedback">
+            Title is valid
+          </div>
+          <div class="invalid-feedback">
+            Please enter a valid title.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description : </label>
+          <input name="listing[description]" placeholder="Enter the Description " type="text" class="form-control"
+            required>
+          <div class="valid-feedback">
+            Description is valid.
+          </div>
+          <div class="invalid-feedback">
+            Please provide a valid description.
+          </div>
+        </div>
+
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Uplode listing Image : </label>
+          <input name="listing[image]" type="file" class="form-control">
+          <div class="valid-feedback">
+            Image uploaded successfully.
+          </div>
+          <div class="invalid-feedback">
+            Please upload a valid image.
+          </div>
+          required
+        </div>
+
+
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="Price" class="form-label">Price : </label>
+            <input name="listing[price]" placeholder="Enter the price " type="number" class="form-control" required>
+            <div class="valid-feedback">
+              Price is valid.
+            </div>
+            <div class="invalid-feedback">
+              Please enter a valid price.
+            </div>
+          </div>
+
+
+          <div class="mb-3 col-md-8">
+            <label for="Country" class="form-label">Country : </label>
+            <input name="listing[country]" placeholder="Enter the country " type="text" class="form-control" required>
+            <div class="valid-feedback">
+              Country is valid.
+            </div>
+            <div class="invalid-feedback">
+              Please select a valid country.
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+        <!-- deepseek map code  --><!-- deepseek map code  --><!-- deepseek map code  -->
+
+
+        <!-- In Newlisting.ejs, just keep the HTML structure -->
+<div class="mb-3">
+    <label for="location" class="form-label">Location : </label>
+    <input name="listing[location]" placeholder="Enter the location or click on map" 
+           type="text" class="form-control" id="locationInput" required>
+    <small class="form-text text-muted">Type address or click on map to set location</small>
+    
+    <!-- Hidden inputs for coordinates and city -->
+    <input type="hidden" name="listing[coordinates][lat]" id="latitudeInput">
+    <input type="hidden" name="listing[coordinates][lng]" id="longitudeInput">
+    <input type="hidden" name="listing[city]" id="cityInput">
+    
+    <!-- Map Container -->
+    <div id="map" class="map-container mt-3"></div>
+    
+    <!-- Map Controls -->
+    <div class="mt-2">
+        <button type="button" class="btn btn-outline-primary btn-sm" onclick="getCurrentLocation()">
+            <i class="fas fa-location-crosshairs"></i> Use My Current Location
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="clearMarker()">
+            <i class="fas fa-trash"></i> Clear Marker
+        </button>
+    </div>
+</div>
+
+<!-- Add specific script at the bottom -->
+<script src="/JS/map-newlisting.js"></script>
+
+
+
+
+
+
+
+        <button class="btn btn-dark add_btn mt-3">ADD</button>
+  </form>
+  </div>
+  </div>

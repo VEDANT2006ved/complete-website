@@ -1,0 +1,154 @@
+<% layout("/Layouts/boilerplate") %>
+
+
+
+<style>
+   #filters {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto; 
+    margin-top: 2rem;
+   }    
+
+.filter {
+    text-align: center;
+    opacity: 0.7;
+    cursor: pointer;
+    min-width: 80px;
+}
+
+.filter i {
+    font-size: 1rem;
+}
+
+.filter p {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.filter:hover {
+    opacity: 1;
+}
+
+
+.GST {
+    display: none;
+}   
+
+
+.switch_button_tax{
+    border: 2px solid black;
+    border-radius: 1rem;
+    padding: 1.2rem;
+    height: 3.5rem;
+    width: auto;
+
+}
+
+</style>
+    <!-- <h2>All listing</h2> -->
+
+    <div id="filters">
+    <div class="filter">
+        <i class="fa-brands fa-gripfire"></i>
+        <p>Trending</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-city"></i>
+        <p>City Stays</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-seedling"></i>
+        <p>Farm Stay</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-campground"></i>
+        <p>Camping</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-mountain"></i>
+        <p>Mountains</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-users"></i>
+        <p>Family</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-wallet"></i>
+        <p>Budget</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-gem"></i>
+        <p>Luxury</p>
+    </div>
+
+    <div class="filter">
+    <i class="fa-solid fa-snowflake"></i>
+    <p>Snow View</p>
+</div>
+
+<div class="switch_button_tax">
+    <div class="form-check-reverse form-switch">
+  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+  <label class="form-check-label" for="switchCheckDefault">Display after Taxes</label>
+</div>
+</div>
+
+</div>
+
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+
+
+
+        <!-- Modify your card loop in index.ejs -->
+<% for(let list of alllisting) { %>
+    <a href="/show/<%= list._id %>" class="Card_link">
+        <div class="card col">
+            <img src="<%= list.image.url %>" class="card-img-top" alt="image" style="height: 20rem">
+            <div class="card-img-overlay">Vedant</div>
+            <div class="card-body">
+                <p class="card-text">
+                    <b><%= list.title %></b> <br>
+                    ₹ <%= list.price ? list.price.toLocaleString('en-IN') : "Price not available" %>
+                    <i class="GST" >&nbsp; &nbsp; +18% GST</i>
+                </p>
+                <% if(list.city) { %>
+                    <p class="card-text text-muted">
+                        <i class="fas fa-map-marker-alt"></i> <%= list.city %>
+                    </p>
+                <% } %>
+            </div>
+        </div>
+    </a>
+<% } %>
+
+
+</div>
+    
+
+
+
+<script>
+    let tax_switch = document.getElementById("switchCheckDefault");
+    tax_switch.addEventListener("click", () => {
+        let GST_tax = document.getElementsByClassName("GST");
+        for(GST_info of GST_tax) {
+            if(GST_info.style.display != "inline")
+        {
+            GST_info.style.display = "inline";
+        } else {
+            GST_info.style.display = "none"
+        }
+
+        }
+    });
+
+</script>   

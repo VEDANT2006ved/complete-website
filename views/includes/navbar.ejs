@@ -1,0 +1,94 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listing"><i class="fa-regular fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listing">Expoler</a>
+      </div>
+
+
+      <style>
+        .search_inp {
+          border-radius: 3rem;
+          padding: 0 1rem 0 1rem;
+        }
+
+
+        .search_sub {
+          border-radius: 3rem;
+          display: flex;
+          flex-wrap: wrap;
+          display: inline;
+          padding: 0 1rem 0 1rem;
+          background-color: #fe424d;
+          color: white;
+          border: black;
+          align-items: center;
+          gap: 8px;
+          white-space: nowrap;
+          padding: 0.5rem 1rem;
+        }
+
+        .search_sub i {
+          display: inline;
+          margin-right: 0.5rem;
+
+        }
+
+        .search_inp {
+          width: 260px;
+          padding: 0.5rem 1rem;
+          border-radius: 999px;
+          /* pill shape */
+          border: 1px solid #ddd;
+          font-size: 0.95rem;
+          outline: none;
+          transition: all 0.2s ease;
+        }
+
+        .search_inp::placeholder {
+          color: #888;
+          font-weight: 400;
+        }
+
+
+        .search_inp:focus {
+          border-color: #ff385c;
+          /* Airbnb pink */
+          box-shadow: 0 0 0 2px rgba(255, 56, 92, 0.15);
+        }
+
+        .search_inp:hover {
+          border-color: #bbb;
+        }
+      </style>
+
+
+      <nav class="navbar bg-body-tertiary ms-auto">
+        <div class="container-fluid">
+          <form class="d-flex " role="search">
+            <input class="form-control me-2 search_inp" type="search" placeholder="Search destinations"
+              aria-label="Search" />
+            <button class="btn  search_sub" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+          </form>
+        </div>
+      </nav>
+
+
+
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listing/new">Become a host</a>
+        <% if(!curuser) { %>
+          <a class="nav-link" aria-current="page" href="/signup"><b>Signup</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+          <% } %>
+            <% if(curuser) { %>
+              <a class="nav-link" href="/logout"><b>Logout</b></a>
+              <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
